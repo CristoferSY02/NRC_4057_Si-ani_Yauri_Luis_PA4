@@ -1,0 +1,216 @@
+
+:host {
+  display: block;
+  min-height: 100vh;
+  background: #f4f6fb;
+  color: #1f2937;
+  font-family: Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.app-container {
+  width: min(1200px, 94%);
+  margin: 0 auto;
+}
+
+.encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 28px 0;
+}
+
+.encabezado h1 {
+  margin: 0;
+  color: #243b80;
+  font-size: 30px;
+}
+
+.encabezado p,
+.titulo-listado p {
+  margin: 8px 0 0;
+  color: #6b7280;
+}
+
+.etiqueta {
+  background: #e0e7ff;
+  color: #3730a3;
+  padding: 10px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+
+.resumen {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.tarjeta,
+.panel {
+  background: white;
+  border-radius: 12px;
+  padding: 22px;
+  box-shadow: 0 3px 15px #1f29370a;
+}
+
+.tarjeta span {
+  display: block;
+  color: #6b7280;
+  margin-bottom: 12px;
+}
+
+.tarjeta strong {
+  color: #243b80;
+  font-size: 27px;
+}
+
+.panel {
+  margin-bottom: 22px;
+}
+
+.panel h2 {
+  margin-top: 0;
+  font-size: 20px;
+}
+
+.campos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 7px;
+  font: inherit;
+  font-weight: 400;
+  background: white;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid #c7d2fe;
+  border-color: #4f46e5;
+}
+
+.campo-completo {
+  grid-column: 1 / -1;
+}
+
+.acciones-formulario {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+button {
+  border: 0;
+  border-radius: 7px;
+  padding: 11px 15px;
+  cursor: pointer;
+  font-weight: 600;
+  background: #354bb5;
+  color: white;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.boton-secundario {
+  background: #6b7280;
+}
+
+.titulo-listado {
+  margin-bottom: 18px;
+}
+
+.titulo-listado h2 {
+  margin-bottom: 0;
+}
+
+.tabla-contenedor {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+th,
+td {
+  padding: 13px 12px;
+  border-bottom: 1px solid #e5e7eb;
+  font-size: 14px;
+}
+
+th {
+  color: #4b5563;
+  background: #f9fafb;
+}
+
+.boton-editar {
+  background: #e0e7ff;
+  color: #3730a3;
+  margin: 2px;
+}
+
+.boton-eliminar {
+  background: #fee2e2;
+  color: #b91c1c;
+  margin: 2px;
+}
+
+.vacio {
+  text-align: center;
+  color: #6b7280;
+  padding: 25px;
+}
+
+footer {
+  text-align: center;
+  color: #6b7280;
+  padding: 20px 0 30px;
+}
+
+@media (max-width: 700px) {
+  .encabezado {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .resumen,
+  .campos {
+    grid-template-columns: 1fr;
+  }
+
+  .campo-completo {
+    grid-column: auto;
+  }
+
+  .panel {
+    padding: 16px;
+  }
+}
