@@ -7,7 +7,7 @@ const app = express();
 
 const origins = (
     process.env.CLIENT_ORIGINS ||
-    'http://localhost:4200,http://localhost:3000,http://localhost:5173'
+    'http://localhost:4200,http://localhost:3000,http://localhost:5173,http://localhost:3001'
 )
     .split(',')
     .map((origin) => origin.trim())
