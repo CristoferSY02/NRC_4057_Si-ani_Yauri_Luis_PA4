@@ -1,4 +1,3 @@
-
 const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
@@ -8,10 +7,11 @@ const app = express();
 
 const origins = (
     process.env.CLIENT_ORIGINS ||
-    'http://localhost:4200,http://localhost:5173'
+    'http://localhost:4200,http://localhost:3000,http://localhost:5173'
 )
     .split(',')
-    .map((origin) => origin.trim());
+    .map((origin) => origin.trim())
+    .filter(Boolean);
 
 app.use(cors({
     origin(origin, callback) {
@@ -28,7 +28,7 @@ app.use(express.json({ limit: '100kb' }));
 // Ruta principal
 app.get('/', (_req, res) => {
     res.json({
-        mensaje: 'API ProductosXn PA3',
+        mensaje: 'API PA4 Full Stack',
         estado: 'activa'
     });
 });
@@ -46,9 +46,10 @@ app.get('/api/health', (_req, res) => {
 // Rutas
 app.use('/api/auth', require('./routes/auth'));
 app.use('/api/productos', require('./routes/productos'));
+app.use('/api/pedidos', require('./routes/pedidos'));
 
 // Ruta no encontrada
-app.use((req, res) => {
+app.use((_req, res) => {
     res.status(404).json({
         mensaje: 'Ruta no encontrada.'
     });
@@ -64,7 +65,7 @@ app.use((err, _req, res, _next) => {
         });
     }
 
-    res.status(500).json({
+    return res.status(500).json({
         mensaje: 'Error interno del servidor.'
     });
 });
